@@ -75,7 +75,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:26px 0 0}
 <a href="#s1">01 语料构成与清洗口径</a><a href="#s2">02 规模、章节与节奏</a><a href="#s3">03 字频：131 个字的一半世界</a>
 <a href="#s4">04 词频：105 万词的极长尾</a><a href="#s5">05 专名与人物命名</a><a href="#s6">06 题材画像与题材词表</a>
 <a href="#s7">07 文风地图与相似度网络</a><a href="#s8">08 套路短语与共现网络</a><a href="#s9">09 人称、标点与词性</a>
-<a href="#s10">10 字云与词云</a><a href="#s11">11 可分析维度总清单（44 项）</a><a href="#s12">12 方法与局限</a>
+<a href="#s10">10 字云与词云</a><a href="#s11">11 可分析维度总清单（44 项）</a><a href="#s12">12 方法与局限</a><a href="#s13">13 v2 扩展维度与口径对比</a>
 </div>
 <div class="note">配套产物：<b>飞书在线数据表</b>（27 个子表：总览 KPI、书目总览、单本 79 列全指标、字频 8,084 行全表、词频 2,000 行、实词 500、单本 Top 字/词、单本特征字/词、专名候选、题材词表、题材画像、聚类、相似度、同作者对比、套路短语、词性、题材标记矩阵、共现边、章节长度、Heaps 拟合）——文中所有数字都能在表里查到原始行。</div>
 </section><section id="s1"><h2><span class="num">01</span>语料构成与清洗口径</h2>
@@ -266,5 +266,23 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:26px 0 0}
 全部中间产物（<code>master_table.csv</code> 79 列 × 100 行、8,084 行字频全表、1,053,303 词种统计、22 张图）均已随数据表交付。</p>
 <div class="note">一次性口径说明：本报告「字数」全部指 CJK 汉字数，不含标点/数字/字母；「词种」指去重后的不同词；「独家词」指仅在一本书中出现的词；
 「每万字」密度均以该书 CJK 汉字数为分母。</div>
+</section><section id="s13"><h2><span class="num">13</span>v2 扩展维度与口径对比</h2>
+<p class="sub">基于同一份 100 本语料，Step 11–12 补齐原清单 8 项「△ 可扩展」中的 6 项，并新增 13 个清单外角度，共 23 张新表 + 12 张新图。</p>
+<div class="lede">完整逐项对照、两套独立口径对账与优化记录见 <a href="comparison.md">docs/comparison.md</a>；全部新图见 <a href="../figures/">figures/25–36</a>。</div>
+<div class="tw tight"><table><thead><tr><th style="text-align:left">新增维度</th><th style="text-align:left">核心结果</th><th style="text-align:left">数据表</th></tr></thead><tbody>
+<tr><td>全量二字接续 2-gram</td><td>3,138,468 种；Top 5「一个/没有/什么/自己/了一」均 DF=100</td><td>bigram_global_top5000.csv</td></tr>
+<tr><td>字词跨书 DF</td><td>「的」DF=100 但占比标准差 0.8809pp，最高《文化入侵异世界》5.7311%</td><td>char_df_top5000.csv / word_df_top5000.csv</td></tr>
+<tr><td>句首 / 句末字</td><td>句首「这」5.07%、「他」「我」领衔；句末「了/的/来/道/吗/吧」</td><td>sent_boundary_chars.csv</td></tr>
+<tr><td>对话 vs 叙述语体</td><td>对话 4,962 万词次、叙述 1.39 亿词次；「道：」560,214 次</td><td>dialogue_vs_narration.csv / dialogue_cues.csv</td></tr>
+<tr><td>情绪与章节爽点</td><td>正面 613,369 vs 负面 576,726；109,760 章逐章打分</td><td>sentiment_per_book.csv / chapter_sentiment.csv</td></tr>
+<tr><td>康熙部首（Unihan）</td><td>人 2,153 万、一 1,707 万、口 1,330 万、白 1,294 万（含「的」）</td><td>data/char_radicals.json / radical_summary.csv</td></tr>
+<tr><td>新造词 / 作者指纹</td><td>1,995 条低 DF 高单本词；同作者功能词余弦 0.9934 vs 异作者 0.9585</td><td>novel_coined_words.csv / author_function_words.csv</td></tr>
+</tbody></table></div>
+<h3>代表图（v2 新增 12 张中的 4 张）</h3>
+<figure><img src="../figures/25_全量二字接续TOP40.png" alt="全量二字接续 Top 40" loading="lazy"><figcaption>图 25　全量汉字二字接续 TOP 40</figcaption></figure>
+<figure><img src="../figures/27_对话与叙述词云对比.png" alt="对话与叙述词云对比" loading="lazy"><figcaption>图 27　对话语体 vs 叙述语体：两套词汇系统</figcaption></figure>
+<figure><img src="../figures/30_章节情感曲线样例.png" alt="章节情感曲线" loading="lazy"><figcaption>图 30　章节级情感与爽点节奏曲线（15 章滑动平均）</figcaption></figure>
+<figure><img src="../figures/32_部首与频次分层.png" alt="康熙部首与字种频次分层" loading="lazy"><figcaption>图 32　康熙部首 Top 20 与字种频次分层</figcaption></figure>
+<div class="note">口径对账要点：本报告「纯汉字词次」188,895,389 与全 jieba token 234,856,725 相差 45,961,336，差额是非纯汉字 token（标点/数字/英文/超长串）；字 Zipf 斜率 −2.04 对应 Top 5,000 长尾拟合，Top 1,000 区间为 −0.9183（R²=0.9797）。详见 <a href="comparison.md">docs/comparison.md</a>。</div>
 </section><footer>100 本完结男频网文 · 字词全景分析报告　|　数据表：飞书在线表格（27 个子表）　|　2026-12-25</footer>
 </div></body></html>

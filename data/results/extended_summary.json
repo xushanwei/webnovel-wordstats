@@ -1,0 +1,19 @@
+{
+ "books": 100,
+ "cjk_chars": 319322917,
+ "unique_cjk": 8084,
+ "cjk_word_tokens": 188895389,
+ "raw_jieba_tokens": 234856725,
+ "non_cjk_tokens": 45961336,
+ "dialogue_word_tokens": 49620697,
+ "narration_word_tokens": 139274692,
+ "unique_bigrams": 3138468,
+ "bigram_tokens": 282501912,
+ "chapters_scored": 109760,
+ "dialogue_cues_total": 1671800,
+ "pos_total": 613369,
+ "neg_total": 576726,
+ "unique_num_quant": 3260,
+ "unique_reduplication": 2290,
+ "elapsed_sec": 482.3
+}

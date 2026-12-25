@@ -1,6 +1,7 @@
 # 中文网络小说字词统计（webnovel-wordstats）
 
-> 用一套可复现的脚本，把 **100 本完结男频网文（约 3.19 亿汉字 / 1.89 亿词次）** 拆成字频、词频、文风、题材、共现、套路短语、词汇多样性等多维指标，并自动出 23 张图。
+> 用一套可复现的脚本，把 **100 本完结男频网文（约 3.19 亿汉字 / 1.89 亿词次）** 拆成字频、词频、文风、题材、共现、套路短语、词汇多样性等多维指标，并自动出 35 张图。
+> v2 新增 Step 11–12：全量二字接续、字词跨书 DF、句首/句末字、对话语体对比、情感与章节爽点曲线、数量表达、叠词称谓、偏旁构形、作者功能词指纹等 23 张统计表 + 12 张图，详见 [对比报告](docs/comparison.md)。
 > 面向：文本计量、网文研究、写作风格分析、中文 NLP 教学与练手。
 
 <p>
@@ -30,7 +31,7 @@
 | 独家性 | **695,130** 个词只在 1 本书里出现过，占全部词种 66% |
 | 同作者相似度 | 同作者不同书 **0.065**；同题材不同作者 **0.037**；跨题材 **0.029** |
 
-完整报告：[docs/report.html](docs/report.html)（离线单页，23 张图内嵌）｜方法细节：[docs/methodology.md](docs/methodology.md)｜发现清单：[docs/findings.md](docs/findings.md)
+完整报告：[docs/report.html](docs/report.html)（离线单页，23 张图内嵌）｜方法细节：[docs/methodology.md](docs/methodology.md)｜发现清单：[docs/findings.md](docs/findings.md)｜**v2 扩展与口径对比：[docs/comparison.md](docs/comparison.md)**
 
 ### 几张代表作
 
@@ -40,7 +41,7 @@
 
 | 百书词云天图（一书一云） | 文风地图（句长 × 对话占比） |
 |---|---|
-| ![](figures/23_百书词云天图.png) | ![](figures/05_文风地图.png) |
+| ![](figures/23_百书词云天图.jpg) | ![](figures/05_文风地图.png) |
 
 全部图表见 [`figures/`](figures)。
 
@@ -75,8 +76,12 @@ pip install -r requirements.txt
 # 1) 放语料
 mkdir -p books && cp /path/to/*.txt books/
 
-# 2) 跑全流程（01 → 10）
+# 2) 跑全流程（01 → 12）
 bash run_all.sh
+# 只想快速补齐 v2 扩展维度（需先有 books/ 与 work/corpus）：
+python src/01_preprocess.py
+python src/11_extended_dimensions.py
+python src/12_extended_charts.py
 # 或逐步执行
 python src/01_preprocess.py      # 解码/清洗/章节识别 → work/corpus
 python src/02_char_analysis.py   # 字频、覆盖率、熵、Zipf
@@ -88,8 +93,10 @@ python src/06_cliche_phrases.py  # 套路短语 / 拟声词
 python src/07_cooccur.py         # 词共现网络 + PMI
 python src/08_charts.py          # 图表 01–04 + 主表
 python src/08b_charts.py         # 图表 05–19
-python src/09_wordclouds.py      # 字云 / 词云（20–23）
+python src/09_wordclouds.py      # 字云 / 词云（20–24）
 python src/10_theme_matrix.py    # 题材标记词矩阵
+python src/11_extended_dimensions.py  # v2 扩展统计（23 张新表）
+python src/12_extended_charts.py      # v2 扩展图表（25–36）
 ```
 
 - 全量 100 本在 2 核机器上约 **15–25 分钟**（jieba 分词是瓶颈）。
@@ -109,12 +116,12 @@ python src/10_theme_matrix.py    # 题材标记词矩阵
 ## 目录结构
 
 ```
-├── src/                  # 01–10 分析脚本（编号即执行顺序）+ 工具脚本
+├── src/                  # 01–12 分析脚本（编号即执行顺序）+ 工具脚本
 ├── data/
 │   ├── genres.csv        # 100 本书的题材人工标注
-│   └── results/          # 已发布的聚合统计结果（CSV/JSON）
-├── figures/              # 23 张成品图（PNG）
-├── docs/                 # report.html 报告、方法论、发现清单
+│   └── results/          # 已发布的聚合统计结果（CSV/JSON，含 v2 扩展 23 表）
+├── figures/              # 35 张成品图（PNG/JPG）
+├── docs/                 # report.html 报告、方法论、发现清单、v2 对比报告
 ├── assets/fonts/         # 字体缓存（不入库，运行时下载）
 └── run_all.sh
 ```
@@ -130,7 +137,8 @@ python src/10_theme_matrix.py    # 题材标记词矩阵
 | 相似度/聚类 | `book_cosine_sim.npy`、`book_pca.npy`、`book_similarity_top5.csv` | TF-IDF 4000 维余弦 + PCA |
 | 套路短语 | `cliche_phrases_summary.csv`、`cliche_phrases_per_book.csv` | 87 个短语 × 每万字 |
 | 共现网络 | `cooccur_edges.csv` | 句内共现 + PMI |
-| 图表 | `work/figs/*.png` → `figures/` | 23 张 |
+| v2 扩展统计 | `char_df_top5000.csv`、`bigram_global_top5000.csv`、`sentiment_per_book.csv`、`chapter_sentiment.csv`、`author_function_words.csv` 等 23 表 | 跨书 DF、全量 2-gram、句首/句末、对话语体、情感/爽点曲线、数量叠词、偏旁构形、作者指纹等 |
+| 图表 | `work/figs/*.png` → `figures/` | 35 张（01–17、19–36） |
 
 `data/results/` 里放的是**已跑完的 100 本结果**，可以直接拿去做二次分析，不必重跑。
 
@@ -160,16 +168,22 @@ python src/10_theme_matrix.py    # 题材标记词矩阵
 - **题材标签**：`data/genres.csv` 是人工标注，一本书只给一个主标签，跨题材作品会被强行归类。
 - **图表文案**：部分图标题写死了「100 本」「1.8 亿」等默认语料的措辞；换语料后指标会按实际数据重算，但标题文字需要自己改。
 - **相似度绝对值**：TF-IDF 余弦受词表规模影响，`0.065` 这类数字只在同一套流程内可比较，不能跨论文直接引用。
-- **无句法/语义层**：没有做依存句法、情感极性、实体关系，纯词袋 + 统计。
+- **情感词典法**：Step 11 的章节情感与爽点曲线基于内置正负/冲突/爽点词典，非监督模型，对反讽与语境无能为力；仅作量化趋势参考。
+- **无句法/深层语义层**：未做依存句法、实体关系抽取；句式复杂度与笔画字典仍属开放项。
 
 ---
 
 ## Roadmap（欢迎 PR）
 
+- [x] 章节级情感曲线与爽点节奏（Step 11 `chapter_sentiment.csv` + 图 30）
+- [x] 情感词典与情绪密度分析（Step 11 `sentiment_per_book.csv` + 图 29）
+- [x] 标题用词与命名套路（Step 11 `chapter_title_words.csv` + 图 35）
+- [x] 新造词 / 网络用语自动挖掘（Step 11 `novel_coined_words.csv`，df≤3 且高频）
+- [x] 作者功能词指纹（Step 11 `author_function_words.csv` + `author_fingerprint.json`）
 - [ ] 多分词器对照（pkuseg / HanLP / LTP），量化口径差异
-- [ ] 章节级情感曲线与爽点节奏（每章冲突词密度、打脸/升级桥段识别）
 - [ ] 人物共现网络与关系图（把 `names_candidates.csv` 升级成角色网络）
 - [ ] 对话归属（谁说了一句），做角色语言指纹
+- [ ] 字形复杂度（笔画字典）与句式依存句法复杂度
 - [ ] 增量模式：只处理新增书目，不重跑全量
 - [ ] 输出 Parquet + DuckDB 查询示例
 
