@@ -16,16 +16,16 @@ FIG = os.environ.get("WN_FIGS", os.path.join(ROOT, "figures"))
 WFIG = os.path.join(WORK, "figs"); os.makedirs(WFIG, exist_ok=True)
 os.makedirs(FIG, exist_ok=True)
 
-# 字体：优先项目自带 OTF，其次系统 Noto CJK；必须在 sns.set_theme 之后设置 font.family
-FONT_R = os.path.join(ROOT, "assets", "fonts", "NotoSansSC-Regular.otf")
-FONT_B = os.path.join(ROOT, "assets", "fonts", "NotoSansSC-Bold.otf")
-FONT_WC = FONT_R if os.path.exists(FONT_R) else "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
+# 字体：复用 fonts_util（自动下载 Noto SC → 退回系统 CJK 字体）；必须在 sns.set_theme 之后设置 font.family
 sns.set_theme(style="whitegrid")
-if os.path.exists(FONT_R):
-    fm.fontManager.addfont(FONT_R)
-    if os.path.exists(FONT_B): fm.fontManager.addfont(FONT_B)
-    FONT_FAMILY = "Noto Sans CJK SC"
-else:
+try:
+    import fonts_util
+    FONT_R, FONT_B = fonts_util.FONT_R, fonts_util.FONT_B
+    FONT_FAMILY = fonts_util.register_all()
+except Exception as _e:  # 无网络且系统也没有中文字体：退回 DejaVu，图能出但中文会变方框
+    print("fonts_util 不可用（%s），退回系统字体" % _e, flush=True)
+    FONT_R = os.path.join(ROOT, "assets", "fonts", "NotoSansSC-Regular.otf")
+    FONT_B = os.path.join(ROOT, "assets", "fonts", "NotoSansSC-Bold.otf")
     FONT_FAMILY = "DejaVu Sans"
     for cand in ["/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
                  "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"]:
@@ -33,6 +33,7 @@ else:
             fm.fontManager.addfont(cand)
             FONT_FAMILY = fm.FontProperties(fname=cand).get_name()
             break
+FONT_WC = FONT_R if os.path.exists(FONT_R) else "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
 plt.rcParams["font.family"] = FONT_FAMILY
 plt.rcParams["font.sans-serif"] = [FONT_FAMILY]
 plt.rcParams["axes.unicode_minus"] = False

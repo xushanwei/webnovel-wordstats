@@ -102,7 +102,7 @@
 
 ## 12. 扩展图表（`12_extended_charts.py`，v2）
 
-编号 25–36，沿用 `08/09` 的配色与样式；字体优先项目自带 OTF，缺失时自动回退系统 Noto CJK。
+编号 25–36，沿用 `08/09` 的配色与样式；字体复用 `src/fonts_util.py`（自动下载 Noto Sans SC，缺失时回退系统 CJK 字体）。
 结果同时写入 `work/stats/` 与 `data/results/`，图表同时写入 `work/figs/` 与 `figures/`。
 
 ## 可复现性说明

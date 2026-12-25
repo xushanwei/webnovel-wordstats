@@ -31,7 +31,7 @@
 | 独家性 | **695,130** 个词只在 1 本书里出现过，占全部词种 66% |
 | 同作者相似度 | 同作者不同书 **0.065**；同题材不同作者 **0.037**；跨题材 **0.029** |
 
-完整报告：[docs/report.html](docs/report.html)（离线单页，23 张图内嵌）｜方法细节：[docs/methodology.md](docs/methodology.md)｜发现清单：[docs/findings.md](docs/findings.md)｜**v2 扩展与口径对比：[docs/comparison.md](docs/comparison.md)**
+完整报告：[docs/report.html](docs/report.html)（单页，含初版 23 张 + v2 新增 12 张共 35 张图）｜方法细节：[docs/methodology.md](docs/methodology.md)｜发现清单：[docs/findings.md](docs/findings.md)｜**v2 扩展与口径对比：[docs/comparison.md](docs/comparison.md)**
 
 ### 几张代表作
 
@@ -119,6 +119,7 @@ python src/12_extended_charts.py      # v2 扩展图表（25–36）
 ├── src/                  # 01–12 分析脚本（编号即执行顺序）+ 工具脚本
 ├── data/
 │   ├── genres.csv        # 100 本书的题材人工标注
+│   ├── char_radicals.json # Unihan kRSUnicode 康熙部首映射（Step 11 用）
 │   └── results/          # 已发布的聚合统计结果（CSV/JSON，含 v2 扩展 23 表）
 ├── figures/              # 35 张成品图（PNG/JPG）
 ├── docs/                 # report.html 报告、方法论、发现清单、v2 对比报告

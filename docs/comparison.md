@@ -53,7 +53,7 @@
 | 作者指纹（功能词） | 40 个功能词占比向量两两余弦，同作者 vs 不同作者对照 | `author_function_words.csv`、`author_fingerprint.json` |
 | 标题用词与命名套路（章节标题） | 13.9 万条章节标题分词统计与 DF | `chapter_title_words.csv`、图 35 |
 | 人名用字偏好 | 基于 `names_candidates.csv` 统计候选用字权重与题材归属 | `name_char_preferences.csv` |
-| 字形复杂度 / 用字构形 | 已用 Unicode Unihan 官方 `kRSUnicode` 做康熙 214 部首聚合；笔画数与用字难度仍需笔画字典 | `data/char_radicals.json`、`radical_summary.csv`、`char_freq_bins.csv`、图 32 |
+| 字形复杂度 / 用字构形 | 已用 Unicode Unihan 官方 `kRSUnicode` 做康熙 214 部首聚合 + 字种频次分层（>10 万次 594 字、1 次 1,043 字）；笔画数与用字难度仍需笔画字典 | `data/char_radicals.json`、`radical_summary.csv`、`char_freq_bins.csv`、图 32 |
 | 句式复杂度（依存句法） | 未做：需引入句法分析器，留待后续 | — |
 
 ### 3.2 原项目完全未覆盖的新增角度
@@ -68,7 +68,7 @@
 | 数量 / 时间 / 量词表达 | 数词+量词结构 3,260 种 | `num_quant_top500.csv`、图 34 |
 | 叠词与称谓模式 | AA/AABB 叠词 2,290 种；35 类身份后缀（道人/真人/长老…） | `reduplication_top300.csv`、`title_patterns.csv`、图 34 |
 | 高频成语 | 全量成语表命中与 DF（原项目仅抽样 15 万字 `i` 词性） | `idioms_top200.csv`、图 36 |
-| 康熙部首与字种分层 | 214 部首官方归属聚合（Unihan `kRSUnicode`）、CJK 区块分布、字频分层、其他符号 | `data/char_radicals.json`、`radical_summary.csv`、`char_unicode_blocks.csv`、`char_freq_bins.csv`、`other_symbols.csv`、图 32 |
+| CJK 区块与其他符号 | 8,084 字种全部落在 CJK 基本区；80 种非标点/非 ASCII「其他符号」（％ 10,766、＋ 6,158、※ 5,975…）；配合 3.1 的字频分层 | `char_unicode_blocks.csv`、`other_symbols.csv`、`char_freq_bins.csv`、图 32 |
 | 段落长度分布 | 6 档段落长度占比（原项目仅给平均段长） | `paragraph_length_dist.csv`、图 35 |
 | 11 大语义词簇 | 按词表聚合系统/修仙/武侠/科幻/悬疑/都市/历史/情感/叙述/动作/时空 | `semantic_clusters.csv`、图 31 |
 | 全 token 双口径对账 | 明确纯汉字词与全 jieba token 的数量关系 | `raw_token_vs_cjk_word.csv` |
@@ -85,7 +85,7 @@
 ### 4.2 情绪与章节爽点节奏
 - 全书情绪词典统计：正面词 **613,369** 次、负面词 **576,726** 次，正/负比 1.064；正面最高频为「强大」(60,741)、「喜欢」(49,847)、「希望」(49,265)。
 - 章节级情感曲线覆盖 **109,760** 个有效章（中位 2,656 汉字，与原项目 02b 的 3,385 字中位接近；差异来自本次严格要求章节标题行 <60 字）。
-- 每万字均值：正面词 20.37、负面词 20.02、冲突词 78.76、爽点词 3.88、转折词 13.62；`climax_score` 最高章节包括《轮回乐园》「第五十二章：命之种」(363.90)、「第七十六章：突围」(355.89)，可直观定位爽点结构（图 30）。
+- 每万字均值：正面词 20.37、负面词 20.02、冲突词 78.76、爽点词 3.88、转折词 13.62；`climax_score` 最高章是《曹操穿越武大郎》「第五节 金国衍庆功臣的名单」(515.02)，其后为《轮回乐园》「第五十二章：命之种」(363.90)、「第七十六章：突围」(355.89)，可直观定位爽点结构（图 30）。
 
 ### 4.3 构形、称谓与数量表达
 - **康熙部首**（Unicode Unihan kRSUnicode 官方归属）：人部 2,153 万次（328 字）、一部 1,707 万、口部 1,330 万（459 字）、白部 1,294 万（含「的」）、辵部 1,193 万（含「这/道/过/还」）、水部 763 万（417 字）。高频部首不等于直觉偏旁，因为「的」归白部、「是/时」归日部。
