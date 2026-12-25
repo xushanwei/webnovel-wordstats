@@ -1,0 +1,25 @@
+# ---- 语料与中间产物：绝不入库（含版权正文）----
+books/
+work/
+*.7z
+*.zip
+*.rar
+*.pkl
+*.npy
+
+# ---- 字体（运行时下载，体积大）----
+assets/fonts/*
+!assets/fonts/README.md
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+*.egg-info/
+
+# ---- 编辑器 / 系统 ----
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,14 @@
+# 核心分析
+jieba>=0.42.1
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+
+# 可视化
+matplotlib>=3.7
+seaborn>=0.13
+wordcloud>=1.9.2
+Pillow>=10.0
+
+# 表格导出（可选）
+openpyxl>=3.1
