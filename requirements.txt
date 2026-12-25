@@ -4,6 +4,9 @@ numpy>=1.24
 pandas>=2.0
 scipy>=1.10
 
+# 向量化 / 相似度（TF-IDF、聚类）
+scikit-learn>=1.3
+
 # 可视化
 matplotlib>=3.7
 seaborn>=0.13
