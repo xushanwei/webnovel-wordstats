@@ -41,7 +41,7 @@
 
 ## 3. 原项目已覆盖 vs v2 新增
 
-原项目 Step 01–10 已产出 27 张结果表、23 张图，并在 `docs/report.html` 列出 44 项维度中已完成 35 项、可扩展 8 项。v2 精准补齐其中可低成本落地的 5 项，另补充原清单完全未列出的 13 个角度。
+原项目 Step 01–10 已产出 27 张结果表、23 张图，并在 `docs/report.html` 列出 44 项维度中已完成 35 项、可扩展 8 项。v2 精准补齐其中可低成本落地的 7 项（含用字构形的康熙部首近似），另补充原清单完全未列出的 12 个角度。
 
 ### 3.1 落地原项目「△ 可扩展」清单
 
@@ -100,11 +100,11 @@
 ## 5. 本次对项目的优化清单
 
 1. **修复文档坏链**：README 中 `figures/23_百书词云天图.png` 实际为 `.jpg`，已更正。
-1. **修正两处统计口径缺陷**：章节字数分母曾误用「汉字片段数」而非「汉字总数」（导致情感密度虚高约 9 倍），已修正；部首统计放弃字符子串匹配（Unicode 单码点汉字不含部件字符），改用 Unicode 官方 `kRSUnicode` 生成 `data/char_radicals.json`，100% 离线可复现。
-2. **补齐一键复现**：`run_all.sh` 扩展至 01→12；`src/11_extended_dimensions.py` 只依赖 Step 01 产物（有 `word_counts` 时自动复用），降低使用门槛。
-3. **统一字体回退**：`src/12_extended_charts.py` 在 seaborn 主题之后设置 `font.family`，无项目自带 OTF 时自动回退系统 Noto CJK，避免中文方框。
-4. **新增合规检查友好产物**：全部新表为 CSV/JSON、新图为 PNG，不引入 `.txt/.zip`，保持 CI 的「无语料入库」守卫通过。
-5. **文档同步**：`README.md`、`docs/methodology.md`、`docs/findings.md` 与本报告同步更新；Roadmap 中 5 项已勾选完成。
+2. **修正两处统计口径缺陷**：章节字数分母曾误用「汉字片段数」而非「汉字总数」（导致情感密度虚高约 9 倍），已修正；部首统计放弃字符子串匹配（Unicode 单码点汉字不含部件字符），改用 Unicode 官方 `kRSUnicode` 生成 `data/char_radicals.json`，100% 离线可复现。
+3. **补齐一键复现**：`run_all.sh` 扩展至 01→12；`src/11_extended_dimensions.py` 只依赖 Step 01 产物（有 `word_counts` 时自动复用），降低使用门槛。
+4. **统一字体回退**：`src/12_extended_charts.py` 在 seaborn 主题之后设置 `font.family`，无项目自带 OTF 时自动回退系统 Noto CJK，避免中文方框。
+5. **新增合规检查友好产物**：全部新表为 CSV/JSON、新图为 PNG，不引入 `.txt/.zip`，保持 CI 的「无语料入库」守卫通过。
+6. **文档同步**：`README.md`、`docs/methodology.md`、`docs/findings.md` 与本报告同步更新；Roadmap 中 5 项已勾选完成。
 
 ## 6. 仍然开放的方向
 
