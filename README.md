@@ -110,6 +110,8 @@ python src/12_extended_charts.py      # v2 扩展图表（25–36）
 | `WN_BOOKS` | 语料目录 | `./books` |
 | `WN_WORK` | 中间产物目录（corpus/stats/figs） | `./work` |
 | `WN_NO_DOWNLOAD` | `1` = 不联网下载字体 | 未设置 |
+| `WN_GENRES` | 题材标注表（多批次语料时指向本批次表，如 `data/genres_b2.csv`） | `./data/genres.csv` |
+| `WN_LIST` | 书目列表文件（不设时自动找语料目录下第一个 `*列表*.txt`） | 自动 |
 
 ---
 

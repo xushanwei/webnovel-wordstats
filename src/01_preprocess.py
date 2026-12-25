@@ -15,7 +15,10 @@ os.makedirs(os.path.join(WORK, "stats"), exist_ok=True)
 
 def parse_list():
     """优先读取书目列表文件；没有则从文件名 <编号>《书名》…作者：X.txt 推断。"""
-    list_path = os.path.join(SRC, "100本完结男频网文列表.txt")
+    # 书目列表：优先 WN_LIST 指定；否则在 SRC 里找第一个 *列表*.txt（兼容任意批次命名）
+    cands = ([os.environ["WN_LIST"]] if os.environ.get("WN_LIST") else
+             sorted(glob.glob(os.path.join(SRC, "*列表*.txt"))))
+    list_path = cands[0] if cands else os.path.join(SRC, "100本完结男频网文列表.txt")
     items = []
     if os.path.exists(list_path):
         txt = open(list_path, encoding="utf-8-sig", errors="ignore").read()
@@ -39,8 +42,9 @@ def parse_list():
 
 
 def load_genres():
-    """读取人工题材标注（data/genres.csv，列：idx,title,author,genre）。没有则返回空表。"""
-    p = os.path.join(ROOT, "data", "genres.csv")
+    """读取人工题材标注（data/genres.csv，列：idx,title,author,genre）。没有则返回空表。
+    可用环境变量 WN_GENRES 指向其它批次的题材表（多批次语料不互相污染）。"""
+    p = os.environ.get("WN_GENRES") or os.path.join(ROOT, "data", "genres.csv")
     if not os.path.exists(p):
         return {}
     import csv as _csv
